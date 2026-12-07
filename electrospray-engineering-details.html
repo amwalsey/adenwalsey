@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electrospray Thruster Redesign: Engineering the Details | Aden Walsey</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .blog-article {
+      padding-top: 56px;
+      padding-bottom: 120px;
+    }
+
+    .blog-article-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 32px;
+    }
+
+    .blog-article-header h1 {
+      margin: 0 0 24px;
+      font-size: clamp(3rem, 6vw, 5.4rem);
+      line-height: 0.98;
+      font-weight: 500;
+      letter-spacing: -0.065em;
+    }
+
+    .blog-article-content {
+      margin-top: 52px;
+      max-width: 780px;
+    }
+
+    .blog-article-content p {
+      margin: 0 0 26px;
+      font-size: 1.12rem;
+      line-height: 1.7;
+    }
+
+    .blog-article-content h2 {
+      margin: 48px 0 20px;
+      font-size: 1.8rem;
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1.2;
+    }
+
+    .blog-article-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .blog-article-content a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    @media (max-width: 700px) {
+      .blog-article-header {
+        flex-direction: column-reverse;
+        gap: 32px;
+      }
+
+      .blog-article-content h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page blog-article">
+
+    <header class="blog-article-header">
+      <div>
+        <p class="project-meta">
+          December 6, 2026 · Engineering &amp; Manufacturing
+        </p>
+        <h1>Electrospray Thruster Redesign: Engineering the Details</h1>
+      </div>
+
+      <a class="back-link" href="index.html#blog">
+        <span>←</span> Back
+      </a>
+    </header>
+
+    <article class="blog-article-content">
+
+      <p>
+        In my <a href="electrospray-design-process.html">last post</a>, I documented part of the conceptual design process behind my electrospray thruster redesign, particularly how questioning the assumptions of the original assembly led to simpler adjustment mechanisms and an improved electrode geometry. Over the past few weeks, my focus has shifted from developing these concepts to evaluating their mechanical and electrical feasibility, refining how components interact, and designing for manufacturing and assembly.
+      </p>
+
+      <h2>Design Overview</h2>
+
+      <p>
+        My approach to redesigning the AFET-2 was to strip the original assembly down to its fundamental functions: delivering propellant, establishing an electric field, maintaining alignment, and electrically isolating components. I worked outward from baseline requirements and the governing physics, prioritizing components by their function and letting those requirements drive the surrounding geometry.
+      </p>
+
+      <h2>Propellant Stack and Distal Electrode</h2>
+
+      <p>
+        Since the thruster fundamentally depends on transporting ionic liquid from the reservoir to the emitter array, I preserved the underlying propellant delivery system while reconsidering how its components were housed and electrically biased. The distal electrode only needs to maintain electrical contact with the propellant, so I replaced the original planar electrode with a cylindrical geometry integrated around the reservoir. This reduced the exposed conductive surface area, as well as the potential for electrical shorting caused by excess propellant.
+      </p>
+
+      <h2>Vertical Adjustment and Propellant Housing</h2>
+
+      <p>
+        I replaced the original four-screw vertical adjustment mechanism with a single, larger-diameter set screw and a plus-shaped guiding geometry. This separated the functions of positioning and guidance: the screw controls the emitter-extractor gap, while the mating geometry aims to constrain unwanted lateral and angular movement.
+      </p>
+
+      <p>
+        The trade-off is that a single screw no longer lets you trim tilt directly, so I determined how much tilt the guide itself allows. The worst-case offset angle is set by the clearance in the plus-shaped guide relative to its engagement length: with 0.002 in of clearance per side (0.004 in total) over 0.375 in of engagement, the maximum tilt is tan⁻¹(0.004/0.375) ≈ 0.61°. That is not negligible, but it is small enough that the single-screw design is a reasonable trade against the time and repeatability cost of leveling the emitter with four independent set screws. Testing will confirm whether the guide holds that bound in practice.
+      </p>
+
+      <p>
+        A bottleneck I found was the high-voltage connection rod threaded into the propellant housing. I moved this rod from the underside of the thruster housing to a side entrance, for easier access during testing and clearance on the test stand. Since the entire propellant stack moves vertically during adjustment, the rod moves with it, so its clearance to the surrounding grounded structure is a range, not a fixed distance. This required evaluating electrical clearances at both extremes of adjustment and modifying the surrounding geometry accordingly.
+      </p>
+
+      <h2>Propellant Housing Cover</h2>
+
+      <p>
+        The cover was designed to secure the propellant stack and, simultaneously, shield the remaining exposed portion of the distal electrode. Fitting it into the assembly revealed how tightly the vertical dimensions of each component depend on one another. Between fastener counterbores, adjustment travel, electrical clearances, and overall thruster height, none of the standard sheet thicknesses met every requirement at once.
+      </p>
+
+      <p>
+        Originally I wanted the PEEK cover to be a water-jetted component to save cost, but ultimately, I transitioned to a CNC-machined cover, which let me specify the thickness the assembly actually needed. Although more expensive, the machined part fully encloses the exposed section of the distal electrode. Keeping the electrode covered lowers the risk of electrical breakdown to the surrounding grounded structure and of shorts from propellant, and this added reliability justified the extra cost.
+      </p>
+
+      <h2>Extractor Grid Adjustment</h2>
+
+      <p>
+        Following up on my previous post, I evaluated the stroke, preload, and frictional behavior of the spring-loaded planar adjustment mechanism. A #4-48 adjustment screw advances 1/48” per turn, which works out to about 1.5 microns of linear displacement per degree of rotation. Selecting the ball plungers meant I had to balance enough spring force to maintain contact with the adjustment screws against the added friction it introduces when adjusting the perpendicular axis. The #4-48 plungers I selected push 0.1 lbf at full extension and 0.5 lbf at full compression over 0.508 mm of usable nose travel, a stiffness of about 3.5 N/mm. I performed my calculations at half compression, where each spring pushes about 1.33 N, and across the required ±0.1 mm of travel the force stays between roughly 0.98 N and 1.69 N, which is well short of the 2.22 N (0.5 lbf) the plunger reaches at full compression.
+      </p>
+
+      <p>
+        I expanded this analysis into a 2D rigid-body problem, comparing the moments from off-center loading against the friction resisting rotation. The worst off-nominal case comes from thread clearance between the adjustment screws and their tapped holes in the thruster housing. With a 4-48 UNF 3A/3B fit, a screw can tilt up to about 1.01° in its threads. A tilted flat-tip screw then presses the edge of its tip, about 1.5 mm off the plunger's line of action. At the 1.334 N half-compression preload, that produces about 2.0 N·mm of moment per screw, or roughly 4.0 N·mm in total, which the extractor grid's weight alone can't resist. The 316 stainless steel grid weighs about 5.0 g (0.049 N), so even with a static friction coefficient of 0.30 to 0.42, friction against the housing resists only about 0.18 to 0.35 N·mm, which is more than ten times too small.
+      </p>
+
+      <p>
+        Mostly, this gave me a sense of how large the effect could be. The four extractor mounting screws stay finger tight during alignment and are tightened once the grid is in position; their clearance holes don't really prevent rotation, since they had to be large enough for the screws to fit with tolerance. As a backup, I designed a four-prong alignment tool that fits in the gaps between the thruster housing wall and the extractor grid to help guide it into position. Whether the grid holds its angle on its own, and if the tool will be of any help at all, will come down to the measured parts and the first alignment.
+      </p>
+
+      <h2>Thruster Housing</h2>
+
+      <p>
+        The thruster housing brought these individual design changes together, incorporating the vertical guiding geometry, planar adjustment hardware, electrical clearances, and structural interfaces. I also integrated a mounting interface for a goniometer, which allows the thruster to be positioned at different angles during vacuum testing.
+      </p>
+
+      <h2>GD&amp;T and Manufacturing</h2>
+
+      <p>
+        Once the geometry was established, my focus shifted to tolerance analysis and engineering drawings. I paid particular attention to mating geometries, parallelism, positional tolerances, and the cumulative effects of dimensional variation throughout the assembly. The challenge was determining which features required precision and where tolerances could be relaxed without compromising function.
+      </p>
+
+      <p>
+        Manufacturing considerations involved balancing machining accessibility, material availability, standard hardware, and assembly efficiency. Wherever possible, I minimized custom components and unnecessary manufacturing operations without compromising the mechanical or electrical requirements of the system. Above all, I learned to focus precision on the dimensions and relationships that are truly critical, since every tight tolerance adds cost to the part.
+      </p>
+
+      <h2>Next Steps</h2>
+
+      <p>
+        Testing will progress from mechanical validation to electrical and operational characterization. I will begin by inspecting manufactured components, evaluating assembly fit, and characterizing the accuracy, parallelism, and repeatability of both adjustment mechanisms. I recorded assembly and alignment times for the baseline AFET-2 setup, and I will time the redesigned assembly the same way, giving a direct measure of how much the new mechanisms improve setup time and repeatability.
+      </p>
+
+      <p>
+        From there, I will evaluate electrical isolation before introducing propellant, followed by controlled testing of the redesigned assembly's susceptibility to electrical shorting under excess-propellant conditions. Subsequent vacuum testing will focus on current-voltage behavior, angular characterization, and operational stability, with published AFET-2 results serving as a baseline for comparison.
+      </p>
+
+      <p>
+        Perhaps my biggest takeaway from this stage of the project is that simplifying a design does not necessarily simplify the engineering behind it. Reducing the number of components and adjustment mechanisms required a deeper understanding of the physics, tolerances, and interactions within the assembly. Ultimately, the goal is for that additional engineering effort to translate into a system that is simpler for the researcher to assemble, adjust, and operate.
+      </p>
+
+    </article>
+  </main>
+</body>
+</html>
