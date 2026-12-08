@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electrospray Thruster Redesign | Aden Walsey</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .project-page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .project-page h1 {
+      margin-bottom: 12px;
+    }
+
+    .project-page h2 {
+      margin-top: 48px;
+      margin-bottom: 18px;
+    }
+
+    .project-page h3 {
+      margin-top: 32px;
+      margin-bottom: 14px;
+    }
+
+    .project-page p {
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .project-page ul {
+      padding-left: 24px;
+      margin-bottom: 24px;
+    }
+
+    .project-page li {
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+
+    .project-figure {
+      margin: 32px 0;
+      text-align: center;
+    }
+
+    .project-figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 8px;
+    }
+
+    .project-figure figcaption,
+    .image-group-caption {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #777;
+      text-align: center;
+    }
+
+    .image-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      margin: 32px 0;
+    }
+
+    .image-stack img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .image-stack .full-width {
+      width: 100%;
+    }
+
+    .image-stack .reduced-width {
+      width: 75%;
+    }
+
+    .image-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: center;
+      margin-top: 32px;
+    }
+
+    .image-row img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .image-group-caption {
+      margin-bottom: 32px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 32px;
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .project-page {
+        padding: 24px 18px 60px;
+      }
+
+      .image-row {
+        gap: 8px;
+      }
+
+      .image-stack .reduced-width {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="project-page">
+
+    <a href="index.html#projects" class="back-link">
+      &larr; Back to Projects
+    </a>
+
+    <h1>Electrospray Thruster Redesign</h1>
+    <p class="subtitle">
+      M.Eng. Mechanical Engineering Project | Cornell University
+    </p>
+
+    <!-- OBJECTIVE -->
+
+    <section class="content-section">
+      <h2>Objective</h2>
+
+      <p>
+        The objective of this project is to redesign the mechanical
+        test assembly of the AFET-2 ionic liquid electrospray thruster
+        for CubeSat propulsion. The project addresses two primary
+        shortcomings of the existing design: time-consuming alignment
+        procedures and electrical shorting caused by liquid propellant
+        bridging conductive components. The goal is to improve
+        assembly efficiency, alignment repeatability, and operational
+        reliability while preserving the underlying propulsion
+        physics and functionality.
+      </p>
+    </section>
+
+    <!-- DESIGN CONSTRAINTS -->
+
+    <section class="content-section">
+      <h2>Design Constraints</h2>
+
+      <p>
+        The redesign must accommodate precise alignment between a
+        24 &times; 24 emitter array and its corresponding extractor
+        grid apertures within a compact assembly. Key constraints
+        include independent planar and vertical adjustment, control
+        of unwanted degrees of freedom, electrical isolation,
+        vacuum compatibility, material selection, manufacturability,
+        and integration with existing laboratory testing equipment.
+      </p>
+    </section>
+
+    <!-- DESIGN PROCESS -->
+
+    <section class="content-section">
+      <h2>Design Process</h2>
+
+      <h3>System Evaluation and Design Approach</h3>
+
+      <p>
+        The project began with a review of published research and
+        physical evaluation of the existing thruster to understand
+        its underlying physics, component functionality, assembly
+        procedures, and primary failure modes. Initial iterations
+        focused on improving individual mechanisms within the
+        original assembly. Through iterative CAD development and
+        design reviews, the approach evolved toward a first-principles
+        redesign, allowing fundamental functional requirements to
+        drive component geometry and system architecture rather
+        than working within the limitations of the existing design.
+      </p>
+
+      <figure class="project-figure">
+        <img
+          src="assets/Thruster-AFET.png"
+          alt="AFET-2 electrospray thruster assembly"
+          loading="lazy"
+        />
+        <figcaption>
+          Original AFET-2 electrospray thruster assembly.
+        </figcaption>
+      </figure>
+
+      <figure class="project-figure">
+        <img
+          src="assets/Thruster-AFET-exploded.png"
+          alt="Exploded view of the original AFET-2 thruster"
+          loading="lazy"
+        />
+        <figcaption>
+          Exploded view illustrating the original assembly
+          architecture and component interfaces.
+        </figcaption>
+      </figure>
+
+      <!-- CONCEPT DEVELOPMENT -->
+
+      <h3>Concept Development and Mechanical Design</h3>
+
+      <p>
+        Multiple concepts were developed and evaluated through
+        CAD modeling, engineering calculations, and design reviews.
+        Concepts were assessed based on mechanical complexity,
+        degrees of freedom, electrical compatibility,
+        manufacturability, and ease of assembly. The resulting
+        design incorporates several major changes:
+      </p>
+
+      <ul>
+        <li>
+          <strong>Vertical adjustment:</strong>
+          Replaced four independently operated set screws with a
+          single adjustment screw and integrated guiding geometry.
+        </li>
+
+        <li>
+          <strong>Planar adjustment:</strong>
+          Replaced eight set screws with two fine-thread adjustment
+          screws and opposing spring-loaded ball plungers.
+        </li>
+
+        <li>
+          <strong>Distal electrode:</strong>
+          Replaced the planar electrode with a cylindrical geometry
+          to reduce exposed conductive surface area.
+        </li>
+
+        <li>
+          <strong>Propellant housing:</strong>
+          Developed a multifunctional cover that secures the
+          propellant stack while electrically shielding the
+          distal electrode.
+        </li>
+
+        <li>
+          <strong>Thruster housing:</strong>
+          Integrated revised adjustment mechanisms, improved
+          high-voltage clearances, and a goniometer mounting
+          interface.
+        </li>
+      </ul>
+
+      <p>
+        Supporting engineering analyses evaluated adjustment
+        resolution, spring preload, friction, rotational moments,
+        and geometric clearances to inform component selection
+        and design refinement.
+      </p>
+
+      <div class="image-row">
+        <img
+          src="assets/AFET-EG1.png"
+          alt="First preliminary extractor grid adjustment concept"
+          loading="lazy"
+        />
+
+        <img
+          src="assets/AFET-EG2.png"
+          alt="Second preliminary extractor grid adjustment concept"
+          loading="lazy"
+        />
+
+        <img
+          src="assets/AFET-EG3.png"
+          alt="Third preliminary extractor grid adjustment concept"
+          loading="lazy"
+        />
+      </div>
+
+      <p class="image-group-caption">
+        Three preliminary iterations of the extractor grid adjustment
+        mechanism, exploring alternative geometries and methods
+        of controlling alignment.
+      </p>
+
+      <!-- DETAILED CAD AND MANUFACTURING -->
+
+      <h3>Detailed CAD, GD&amp;T, and Manufacturing</h3>
+
+      <p>
+        Following concept selection, the assembly was refined
+        through detailed 3D CAD modeling, component integration,
+        and tolerance analysis. Engineering drawings with
+        GD&amp;T were developed to communicate critical dimensional
+        and geometric requirements, with particular attention
+        to positional accuracy, parallelism, mating clearances,
+        and tolerance stack-up.
+      </p>
+
+      <p>
+        Design for manufacturing and assembly principles guided
+        material selection, machining methods, standard hardware
+        selection, and component geometry. Emphasis was placed
+        on minimizing custom components and manufacturing
+        operations while limiting tight tolerances to features
+        critical to system functionality.
+      </p>
+
+      <div class="image-stack">
+
+        <img
+          class="full-width"
+          src="assets/AFET-3.jpg"
+          alt="Detailed CAD model of the redesigned AFET thruster"
+          loading="lazy"
+        />
+
+        <img
+          class="reduced-width"
+          src="assets/PHv15-1.png"
+          alt="Detailed propellant housing engineering drawing"
+          loading="lazy"
+        />
+
+        <img
+          class="reduced-width"
+          src="assets/THv15-1.png"
+          alt="Thruster housing engineering drawing, first view"
+          loading="lazy"
+        />
+
+        <img
+          class="reduced-width"
+          src="assets/THv15-2.png"
+          alt="Thruster housing engineering drawing, second view"
+          loading="lazy"
+        />
+
+      </div>
+
+      <p class="image-group-caption">
+        Final assembly CAD and selected component drawings
+        illustrating critical geometry, manufacturing
+        requirements, and GD&amp;T specifications.
+      </p>
+
+    </section>
+
+    <!-- TESTING -->
+
+    <section class="content-section">
+      <h2>Testing and Validation</h2>
+
+      <p>
+        A structured test plan was developed to evaluate the
+        redesigned assembly against the baseline AFET-2.
+        Mechanical testing will assess dimensional compliance,
+        assembly time, adjustment accuracy, parallelism, and
+        alignment repeatability. Electrical testing will
+        evaluate isolation and susceptibility to
+        propellant-induced shorting. Subsequent vacuum testing
+        will characterize current-voltage behavior, angular
+        performance, and operational stability. Baseline
+        assembly and alignment times have already been recorded
+        for quantitative comparison.
+      </p>
+    </section>
+
+    <!-- RESULTS -->
+
+    <section class="content-section">
+      <h2>Preliminary Results</h2>
+
+      <p>
+        The completed redesign reduces the number of manually
+        operated adjustment screws from twelve to three,
+        a <strong>75% reduction</strong>, while incorporating
+        improved electrical shielding, simplified component
+        interfaces, and dedicated testing features.
+      </p>
+
+      <p>
+        Detailed CAD models, engineering analyses, manufacturing
+        drawings, and a validation plan have been completed.
+        Experimental testing remains pending and will determine
+        the quantitative improvements in assembly efficiency,
+        alignment repeatability, and operational reliability.
+      </p>
+    </section>
+
+    <a href="index.html#projects" class="back-link">
+      &larr; Back to Projects
+    </a>
+
+  </main>
+</body>
+</html>
