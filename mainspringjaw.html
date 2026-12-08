@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,192 +7,379 @@
   <title>Production Tooling for Stator Coil Bonding — Aden Walsey</title>
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
   <main class="page project-page">
 
+    <!-- HERO -->
     <section class="content-section project-hero-section">
       <div class="project-header">
+
         <div>
-          <p class="project-meta">Mainspring Energy · Manufacturing Engineering Internship</p>
+          <p class="project-meta">
+            Mainspring Energy · Manufacturing Engineering Internship · Summer 2025
+          </p>
+
           <h1>Production Tooling for Stator Coil Bonding</h1>
+
           <p class="project-intro">
-            Pneumatic production tooling designed to pierce insulation, activate bond coat through electrical conduction at the contact interface, and improve repeatability in stator coil bonding.
+            Design, manufacturing, and validation of pneumatically actuated
+            production tooling for linear generator stator manufacturing,
+            eliminating manual wire insulation removal and reducing process
+            time by 60%.
           </p>
 
           <div class="skill-pills">
-                <span>SolidWorks</span>
-                <span>Manufacturing</span>
-                <span>Production Tooling</span>
-                <span>Testing and Validation</span>
+            <span>SolidWorks</span>
+            <span>Mechanical Design</span>
+            <span>Production Tooling</span>
+            <span>DFM</span>
+            <span>Tolerance Analysis</span>
+            <span>Testing and Validation</span>
           </div>
 
           <div class="project-hero-image">
-            <img src="assets/msejawcad.jpg" alt="Stator coil bonding jig assembly" />
+            <img
+              src="assets/msejawcad.jpg"
+              alt="Stator coil bonding jig assembly"
+            />
           </div>
         </div>
 
         <a href="projects.html" class="back-link">
           <span>←</span> Back to Projects
         </a>
+
       </div>
     </section>
 
+    <!-- OBJECTIVE -->
     <section class="content-section project-section">
       <h2>Objective</h2>
 
       <p>
-        During my internship at Mainspring Energy, I worked on improving a stator coil bonding process that relied on manual insulation removal. The existing method was time-intensive, inconsistent, and difficult to scale.
+        Mainspring Energy manufactures linear generators that utilize
+        electromagnetic forces to convert mechanical motion into electricity.
+        A key step in stator manufacturing involves forming copper magnet wire
+        into coils and activating a heat-sensitive bond coat to maintain
+        the coil geometry.
       </p>
 
       <p>
-        The objective of this project was to design a tooling solution that could reliably pierce insulation and engage the heat-activated bond coat through electrical conduction at the contact interface, reducing process time while improving repeatability and usability.
+        Bond coat activation requires electrical contact with the copper
+        conductor to generate resistive heating. However, the magnet wire
+        is electrically insulated, requiring operators to manually remove
+        insulation before establishing contact. This introduced additional
+        processing time, operator variability, and manufacturing complexity.
       </p>
 
+      <p>
+        The objective of this project was to design, manufacture, and
+        validate production tooling that could combine insulation piercing
+        and electrical contact into a single operation, eliminating the
+        manual stripping step while maintaining compatibility with existing
+        coil manufacturing equipment.
+      </p>
 
-      <div class="project-figure-grid two-up">
-        <div class="project-figure">
-          <img
-            src="assets/msejawfull.jpg"
-            alt="Jaw tooling CAD"
-            class="project-img-full"
-          />
-        </div>
+      <div class="project-figure wide-figure"
+           style="display: flex; justify-content: center;">
+        <img
+          src="assets/msejawfull.jpg"
+          alt="Complete stator coil bonding tooling assembly"
+          class="project-img-full"
+          style="width: 70%; object-fit: contain;"
+        />
+      </div>
+
     </section>
 
+    <!-- DESIGN CONSTRAINTS -->
     <section class="content-section project-section">
-      <h2>Constraints</h2>
+      <h2>Design Constraints</h2>
 
       <p>
-        The tooling needed to function within an existing production assembly and interface seamlessly with current fixturing and operator workflows.
-      </p>
-
-      <p>
-        Key constraints included:
+        The tooling needed to function within an existing production
+        assembly while satisfying both mechanical and electrical
+        requirements. The primary challenge was establishing reliable
+        electrical contact through the wire insulation without
+        compromising the underlying copper conductor.
       </p>
 
       <ul class="project-list-text">
-        <li>Applying sufficient force to pierce insulation without damaging the copper wire.</li>
-        <li>Integrating into an existing assembly without redesigning upstream processes.</li>
-        <li>Supporting repeated use in a production environment.</li>
-      </ul>
+        <li>
+          Achieve sufficient penetration to establish electrical contact
+          without excessive deformation of the copper wire.
+        </li>
 
+        <li>
+          Maintain consistent penetration depth despite dimensional
+          tolerances across mating components.
+        </li>
+
+        <li>
+          Provide sufficient actuation force using the existing
+          pneumatic system.
+        </li>
+
+        <li>
+          Maintain electrical conductivity through the tooling assembly.
+        </li>
+
+        <li>
+          Withstand repeated production cycles while allowing
+          straightforward replacement of worn components.
+        </li>
+
+        <li>
+          Integrate into existing production equipment without
+          significant modifications to the surrounding assembly.
+        </li>
+      </ul>
 
     </section>
 
+    <!-- DESIGN PROCESS -->
     <section class="content-section project-section">
       <h2>Design Process</h2>
 
+      <h3 style="font-family: inherit; font-size: 1.5rem;
+                 font-weight: 500; letter-spacing: -0.04em;
+                 margin-bottom: 16px;">
+        Mechanical and Electrical Design
+      </h3>
+
       <p>
-        I worked closely with engineers and technicians to understand the current workflow and identify inefficiencies in manual handling.
+        The design was developed through iterative CAD modeling in
+        SolidWorks and regular consultation with manufacturing engineers
+        and production technicians. The resulting mechanism utilizes
+        pneumatic actuation to close a jaw assembly around the magnet wire.
+        A hardened steel tooth locally pierces the insulation, establishing
+        an electrical connection between the wire and the conductive
+        copper housing.
       </p>
 
       <p>
-        The design evolved through:
-      </p>
-
-      <ul class="project-list-text">
-        <li>Iterative CAD modeling of the jaw geometry and fixture layout.</li>
-        <li>Prototyping and refining the piercing interface.</li>
-        <li>Incorporating feedback from real production use.</li>
-        <li>Designing the component to fit within an existing assembly rather than creating a standalone tool.</li>
-      </ul>
-
-      <p>
-        This required balancing ideal design intent with real-world manufacturing constraints and integration requirements.
-      </p>
-
-      
-
-             <div class="project-figure-grid two-up">
-        <div class="project-figure">
-          <img
-            src="assets/msejawcadclose.jpg"
-            alt="Jaw tooling CAD"
-            class="project-img-full"
-          />
-        </div>
-    </section>
-
-    <section class="content-section project-section">
-      <h2>Engineering Design</h2>
-
-      <p>
-        The final system consisted of a pneumatic-actuated jaw fixture designed to:
-      </p>
-
-      <ul class="project-list-text">
-        <li>Precisely position stator coil wires.</li>
-        <li>Apply controlled force to pierce insulation.</li>
-        <li>Enable consistent engagement of the bond coat through electrical conduction at the contact interface.</li>
-      </ul>
-
-      <p>
-        The geometry of the piercing interface was engineered to localize stress and ensure clean penetration while maintaining reliable electrical contact. The fixture was designed as part of a larger assembly, requiring careful consideration of tolerances, mounting interfaces, and accessibility.
+        Electrical current can then pass through the wire, generating
+        resistive heating to activate the bond coat. By combining the
+        mechanical piercing operation with electrical contact, the design
+        eliminates the need for a separate insulation removal operation.
       </p>
 
       <p>
-        A key aspect of the design was retrofitting into an existing system, ensuring compatibility without disrupting upstream processes.
+        Engineering considerations included pneumatic actuation force,
+        piercing geometry, penetration depth, component alignment,
+        electrical conductivity, and tolerance accumulation across
+        mating interfaces.
       </p>
 
-      <div class="project-figure wide-figure">
+      <div class="project-figure wide-figure"
+           style="display: flex; justify-content: center;">
         <img
-          src="assets/msejawclose.jpg"
-          alt="Coil bonding jig in use"
-          class="project-img-half"
+          src="assets/msejawcadclose.jpg"
+          alt="Detailed CAD view of the insulation-piercing jaw mechanism"
+          class="project-img-full"
+          style="width: 70%; object-fit: contain;"
         />
       </div>
+
+      <p style="text-align: center; font-size: 0.85rem; opacity: 0.7;">
+        Detailed CAD model of the pneumatic jaw and piercing interface.
+      </p>
+
+      <h3 style="font-family: inherit; font-size: 1.5rem;
+                 font-weight: 500; letter-spacing: -0.04em;
+                 margin-top: 40px; margin-bottom: 16px;">
+        Material Selection and Serviceability
+      </h3>
+
+      <p>
+        Different components of the assembly serve distinct functional
+        requirements. Copper was used for the conductive housing, while
+        steel was selected for the piercing tooth to provide the hardness
+        and mechanical strength necessary for repeated insulation
+        penetration.
+      </p>
+
+      <p>
+        The piercing tooth was designed as a replaceable component,
+        secured by an accessible fastener. This allows worn teeth to be
+        replaced without removing or disassembling the entire tooling
+        assembly, reducing maintenance requirements and production downtime.
+      </p>
+
+      <p>
+        Preliminary testing revealed significant dulling of the initial
+        4140 steel piercing tooth. This informed the selection of 440C
+        stainless steel as a candidate material for improved hardness
+        and wear resistance in the production design.
+      </p>
+
+      <div class="project-figure wide-figure"
+           style="display: flex; justify-content: center;">
+        <img
+          src="assets/msejawclose.jpg"
+          alt="Manufactured jaw tooling and piercing interface"
+          class="project-img-full"
+          style="width: 50%; object-fit: contain;"
+        />
+      </div>
+
+      <p style="text-align: center; font-size: 0.85rem; opacity: 0.7;">
+        Manufactured jaw tooling showing the piercing and electrical
+        contact interface.
+      </p>
+
+      <h3 style="font-family: inherit; font-size: 1.5rem;
+                 font-weight: 500; letter-spacing: -0.04em;
+                 margin-top: 40px; margin-bottom: 16px;">
+        Detailed Design and Manufacturing
+      </h3>
+
+      <p>
+        Following concept development, I refined component geometry,
+        established critical dimensions and tolerances, and developed
+        engineering drawings for fabrication. Particular attention was
+        given to the dimensional relationships controlling tooth
+        penetration, wire positioning, and alignment between mating
+        components.
+      </p>
+
+      <p>
+        I coordinated with external manufacturers to communicate
+        dimensional requirements and assess manufacturability,
+        procured custom components, and assembled and integrated
+        the tooling into the existing production equipment.
+      </p>
+
     </section>
 
+    <!-- TESTING AND VALIDATION -->
+    <section class="content-section project-section">
+      <h2>Testing and Validation</h2>
+
+      <p>
+        Following assembly, I developed and performed qualification
+        testing to evaluate the mechanical functionality, electrical
+        performance, and repeatability of the tooling. Testing focused
+        on verifying that the piercing mechanism could consistently
+        establish electrical contact without compromising the wire
+        or interfering with the existing bonding process.
+      </p>
+
+      <h3 style="font-family: inherit; font-size: 1.5rem;
+                 font-weight: 500; letter-spacing: -0.04em;
+                 margin-bottom: 16px;">
+        Mechanical Validation
+      </h3>
+
+      <p>
+        Prior to manufacturing, the required penetration depth was
+        evaluated through dimensional calculations and analysis of
+        mating component tolerances. Following assembly, the physical
+        alignment and penetration depth were checked against the
+        intended geometry.
+      </p>
+
+      <p>
+        Wire samples were pierced and inspected to evaluate the
+        resulting contact geometry and identify excessive penetration
+        or deformation of the conductor. These observations informed
+        refinements to the piercing interface and component geometry.
+      </p>
+
+      <div class="project-figure wide-figure"
+           style="display: flex; justify-content: center;">
+        <img
+          src="assets/msejawcuts.jpg"
+          alt="Wire penetration samples from jaw tooling validation"
+          class="project-img-full"
+          style="width: 70%; object-fit: contain;"
+        />
+      </div>
+
+      <p style="text-align: center; font-size: 0.85rem; opacity: 0.7;">
+        Wire samples used to evaluate the performance of the
+        insulation-piercing mechanism.
+      </p>
+
+      <h3 style="font-family: inherit; font-size: 1.5rem;
+                 font-weight: 500; letter-spacing: -0.04em;
+                 margin-top: 40px; margin-bottom: 16px;">
+        Electrical Validation
+      </h3>
+
+      <p>
+        Electrical continuity was tested between the conductive
+        tooling and exposed wire ends following actuation of the
+        piercing mechanism. This verified whether the tooth had
+        successfully penetrated the insulating layer and established
+        an electrical path through the copper conductor.
+      </p>
+
+      <p>
+        Establishing continuity was a fundamental functional requirement,
+        as reliable electrical contact is necessary for resistive
+        heating and subsequent bond coat activation.
+      </p>
+
+      <h3 style="font-family: inherit; font-size: 1.5rem;
+                 font-weight: 500; letter-spacing: -0.04em;
+                 margin-top: 40px; margin-bottom: 16px;">
+        Repeatability and Tool Wear
+      </h3>
+
+      <p>
+        Repeated actuation and piercing operations were performed
+        to evaluate the consistency of the mechanism and identify
+        changes in performance associated with tool wear.
+      </p>
+
+      <p>
+        Inspection of the piercing tooth following repeated use
+        revealed dulling of the cutting interface, highlighting
+        the importance of material hardness, wear resistance,
+        and component replaceability. These findings informed
+        subsequent design and material selection decisions.
+      </p>
+
+      <p>
+        Testing findings and design outcomes were presented to the
+        New Product Introduction (NPI) team to support production
+        deployment decisions.
+      </p>
+
+    </section>
+
+    <!-- RESULTS -->
     <section class="content-section project-section">
       <h2>Results &amp; Impact</h2>
 
       <p>
-        The tooling replaced a manual, time-intensive process with a controlled, repeatable system.
+        The redesigned tooling consolidated insulation removal
+        and electrical contact into a single pneumatically actuated
+        operation, resulting in a <strong>60% reduction in process
+        time</strong> compared to the existing manufacturing method.
       </p>
 
       <p>
-        Key outcomes:
+        Key outcomes included:
       </p>
 
       <ul class="project-list-text">
-        <li>Eliminated manual insulation stripping.</li>
-        <li>Improved process consistency and reliability.</li>
-        <li>Reduced operator effort and variability.</li>
-        <li>Successfully integrated into an existing production assembly.</li>
+        <li>60% reduction in production process time.</li>
+        <li>Elimination of the manual insulation stripping operation.</li>
+        <li>Successful integration into existing stator manufacturing equipment.</li>
+        <li>Reduced dependence on manual operator handling.</li>
+        <li>Improved serviceability through a replaceable piercing interface.</li>
+        <li>Identification of material and wear considerations for continued production use.</li>
       </ul>
 
       <p>
-        Beyond the tool itself, the project demonstrated the importance of designing for:
+        The project encompassed the full engineering development
+        cycle, from identifying a manufacturing problem and developing
+        functional requirements through mechanical design, tolerance
+        analysis, fabrication, assembly, and experimental validation.
       </p>
-
-      <ul class="project-list-text">
-        <li>Usability on the production floor.</li>
-        <li>Clear documentation and detailed drawings.</li>
-        <li>Seamless integration into existing workflows.</li>
-      </ul>
-
-             <div class="project-figure-grid two-up">
-        <div class="project-figure">
-          <img
-            src="assets/msejawcuts.jpg"
-            alt="Jaw tooling CAD"
-            class="project-img-full"
-          />
-        </div>
-
-    </section>
-
-    <section class="content-section project-section">
-      <h2>My Contributions</h2>
-
-      <ul class="project-list-text">
-    <li>Defined critical dimensions and tolerances for custom components with external manufacturers.</li>
-    <li>Coordinated fabrication and procurement of custom parts.</li>
-    <li>Assembled and integrated the tooling into the production system.</li>
-    <li>Developed test methods to evaluate performance and repeatability.</li>
-    <li>Performed validation testing and iterated based on real-world results.</li>
-    <li>Presented findings and design outcomes to the NPI team to support deployment decisions.</li>
-      </ul>
 
     </section>
 
